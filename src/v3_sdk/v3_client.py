@@ -48,7 +48,7 @@ class V3Client:
         self.config = config
         self._owns_client = http_client is None
         self._raw = http_client or httpx.AsyncClient(timeout=timeout)
-        auth = OAuth2Authenticator.from_config(config, http_client=self._raw)
+        auth = OAuth2Authenticator.from_config(config, self._raw)
         self.orders = OrdersApi(AsyncHttpClient(config.base_url, auth, self._raw))
 
     def device(self, device_id: str) -> Device:

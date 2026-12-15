@@ -64,12 +64,6 @@ class AsyncHttpClient:
     async def post(self, path: str, response_type: type[T], body: Any) -> Result[T]:
         return await self.request("POST", path, response_type, body=body)
 
-    async def put(self, path: str, response_type: type[T], body: Any) -> Result[T]:
-        return await self.request("PUT", path, response_type, body=body)
-
-    async def delete(self, path: str, response_type: type[T]) -> Result[T]:
-        return await self.request("DELETE", path, response_type)
-
 
 def _to_json(body: Any) -> Any:
     if isinstance(body, BaseModel):

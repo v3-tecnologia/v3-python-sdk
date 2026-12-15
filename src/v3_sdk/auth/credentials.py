@@ -11,10 +11,8 @@ class TokenResponse(BaseModel):
     model_config = ConfigDict(extra="ignore", frozen=True)
 
     access_token: str = Field(repr=False)
-    token_type: str = "Bearer"
     expires_in: int | None = None
     exp: int | None = None
-    scope: str | None = None
     received_at: float = Field(default_factory=time.time, exclude=True)
 
     def is_expired(self, now: float | None = None) -> bool:
