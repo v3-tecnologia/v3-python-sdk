@@ -1,17 +1,14 @@
 from __future__ import annotations
 
-from typing import Any, Protocol, TypeVar
+from typing import Any, TypeVar
 
 import httpx
 from pydantic import BaseModel, TypeAdapter, ValidationError
 
 from v3_sdk.core.result import Failure, Result, Success
+from v3_sdk.http.client import AccessTokenProvider
 
 T = TypeVar("T")
-
-
-class AccessTokenProvider(Protocol):
-    async def get_access_token(self) -> Result[str]: ...
 
 
 class AsyncHttpClient:

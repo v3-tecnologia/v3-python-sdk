@@ -22,7 +22,7 @@ async def test_full_flow() -> None:
     video = RequestVideo(cam="0", start=START, end=END)
     sent = await device.orders.apply(video, correlation_id="req-1")
     assert isinstance(sent, Success)
-    assert sent.value.orders[0].status == "PENDING"
+    assert (sent.value.id, sent.value.status) == ("01J", "PENDING")
 
     login, order = api.requests
     assert login.url == "https://acme.v3sandbox.com/v1/auth/token"

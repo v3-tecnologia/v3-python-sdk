@@ -12,11 +12,11 @@ async def main() -> None:
 
     match result:
         case Success(response):
-            print("ordem aceita:", response.orders[0].id)
+            print("order accepted:", response.id)
         case Failure(message):
-            print("erro:", message)
+            print("error:", message)
         case ValidationErrors(errors):
-            print("inválido:", errors)
+            print("invalid:", errors)
 
 
 if __name__ == "__main__":

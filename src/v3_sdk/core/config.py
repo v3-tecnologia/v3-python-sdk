@@ -18,9 +18,11 @@ class V3Environment(Enum):
     DEVELOPMENT = "localhost:8080"
 
     def build_base_url(self, tenant: str) -> str:
+        if self is V3Environment.DEVELOPMENT:
+            return f"http://{self.value}"
         tenant = tenant.strip()
         if not tenant:
-            raise ConfigurationError("tenant não pode ser vazio")
+            raise ConfigurationError("tenant must not be empty")
         return f"https://{tenant}{self.value}"
 
     @classmethod
@@ -55,7 +57,7 @@ class V3Config:
         ]
         if missing:
             raise ConfigurationError(
-                f"variáveis de ambiente obrigatórias ausentes: {', '.join(missing)}"
+                f"missing required environment variables: {', '.join(missing)}"
             )
         return cls(
             tenant=tenant,

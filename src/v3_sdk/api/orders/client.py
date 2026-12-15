@@ -5,11 +5,11 @@ from urllib.parse import quote
 
 from v3_sdk.api.orders.models import Order, OrderCommand, OrdersResponse
 from v3_sdk.core.result import Result, ValidationErrors
-from v3_sdk.http.async_client import AsyncHttpClient
+from v3_sdk.http.client import HttpClient
 
 
 class OrdersApi:
-    def __init__(self, http: AsyncHttpClient) -> None:
+    def __init__(self, http: HttpClient) -> None:
         self._http = http
 
     async def create(

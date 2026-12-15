@@ -1,41 +1,42 @@
-# Arquitetura
+# Architecture
 
-## Camadas
+## Layers
 
 ```
-V3Client          monta as peças e fecha a conexão
-  └── OrdersApi        monta caminho e JSON das ordens
-        └── AsyncHttpClient  envia a requisição com o token
-              └── OAuth2Authenticator  busca e guarda o token
+V3Client                     builds the components, owns the connection
+└── OrdersApi                builds paths and order payloads
+    └── AsyncHttpClient      sends requests with the bearer token
+        └── OAuth2Authenticator   fetches and caches the token
 ```
 
-Todas compartilham a mesma conexão `httpx.AsyncClient`, criada e fechada pelo `V3Client`.
+`http/client.py` defines the abstractions (`HttpClient`, `AccessTokenProvider`); `http/async_client.py` implements them with `httpx`. All layers share one `httpx.AsyncClient`, created and closed by `V3Client`.
 
-## Fluxo de uma ordem
+## Request Flow
 
-1. `RequestVideo(...)` valida os dados (pydantic).
-2. `device.orders.apply(...)` converte a ordem no JSON da API.
-3. O http pede o token ao auth. Se o token guardado venceu, o auth chama `POST /v1/auth/token`.
-4. O http envia `POST /v1/devices/{id}/orders` com `Authorization: Bearer <token>`.
-5. A resposta vira `Success(OrdersResponse)` ou `Failure(mensagem)`.
+1. `RequestVideo(...)` validates the input.
+2. `device.orders.apply(...)` converts the command to the API payload.
+3. The HTTP client asks the authenticator for a token. If the cached token expired, it calls `POST /v1/auth/token`.
+4. The HTTP client sends `POST /v1/devices/{id}/orders` with `Authorization: Bearer <token>`.
+5. The response becomes `Success(OrdersResponse)` or `Failure(message)`.
 
-## Result
+## Result Pattern
 
 ```python
 Result = Success[T] | Failure | ValidationErrors
 ```
 
-| Tipo | Quando |
+| Type | When |
 |---|---|
-| `Success(value)` | a API aceitou |
-| `Failure(message)` | erro de rede, de login ou da API |
-| `ValidationErrors(errors)` | dado inválido; nada é enviado à API |
+| `Success(value)` | the API accepted the request |
+| `Failure(message)` | network, authentication, or API error |
+| `ValidationErrors(errors)` | invalid input; nothing is sent |
 
-O SDK não lança exceção em chamadas à API: todo erro vira `Failure`. A exceção é criar uma ordem inválida direto pelo construtor, que lança o erro do pydantic. Use `.build(...)` para receber `ValidationErrors`.
+Creating a command directly with invalid data raises a `pydantic.ValidationError`. Use `.build(...)` to get `ValidationErrors` instead.
 
-## Diferenças do SDK Java
+## Differences from the Java SDK
 
-- Ordens validam as regras da documentação (vídeo ≤ 3 min, `cam` `"0"`/`"1"`, volume 0–100...).
-- Envio para frota (`create_for_fleet`).
-- IDs são codificados na URL (`/` não altera o caminho).
-- `CONFIG` e `INTERNAL` não têm o campo `type` duplicado.
+- Commands validate the API rules (video ≤ 3 minutes, `cam` `"0"`/`"1"`, volume 0–100, ...).
+- Fleet orders (`create_for_fleet`).
+- IDs are URL-encoded.
+- `CONFIG` and `INTERNAL` do not duplicate the `type` field.
+- `DEVELOPMENT` resolves to `http://localhost:8080` (Java builds `{tenant}localhost:8080`).

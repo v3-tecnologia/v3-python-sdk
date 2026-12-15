@@ -10,14 +10,14 @@ START = "2026-01-15T12:00:00Z"
 async def main() -> None:
     invalid = RequestVideo.build(cam="0", start=START, end="2026-01-15T12:10:00Z")
     if isinstance(invalid, ValidationErrors):
-        print("barrado antes de enviar:", invalid.errors)
+        print("rejected before sending:", invalid.errors)
 
     async with V3ClientFactory.from_env() as client:
         device = client.device(os.environ["V3_DEVICE_ID"])
         result = await device.orders.apply(
             RequestImage(cam="1", start=START),
             ConfigAudio(enabled=True, global_volume=60),
-            correlation_id="exemplo-1",
+            correlation_id="example-1",
         )
 
         match result:
@@ -27,9 +27,9 @@ async def main() -> None:
                 status = await device.orders.get(response.orders[0].id)
                 print("status:", status)
             case Failure(message):
-                print("erro:", message)
+                print("error:", message)
             case ValidationErrors(errors):
-                print("inválido:", errors)
+                print("invalid:", errors)
 
 
 if __name__ == "__main__":

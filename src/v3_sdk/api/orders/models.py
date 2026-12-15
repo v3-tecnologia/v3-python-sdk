@@ -189,6 +189,14 @@ class AcceptedOrder(BaseModel):
 class OrdersResponse(BaseModel):
     orders: list[AcceptedOrder]
 
+    @property
+    def id(self) -> str | None:
+        return self.orders[0].id if self.orders else None
+
+    @property
+    def status(self) -> str | None:
+        return self.orders[0].status if self.orders else None
+
 
 class Order(BaseModel):
     model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True)

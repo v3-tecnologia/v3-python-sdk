@@ -1,60 +1,81 @@
-# Guia de uso
+# SDK Usage Guide
 
-## Criar o cliente
+## Table of Contents
 
+- [Installation](#installation)
+- [Creating Clients](#creating-clients)
+- [Working with Results](#working-with-results)
+- [Orders API](#orders-api)
+- [Error Handling](#error-handling)
+- [Configuration via Environment Variables](#configuration-via-environment-variables)
+- [Best Practices](#best-practices)
+
+## Installation
+
+```bash
+uv add git+https://github.com/v3-tecnologia/v3-python-sdk
+```
+
+## Creating Clients
+
+### Simple Direct Client
 ```python
-from v3_sdk import V3ClientFactory, V3Environment
-
-async with V3ClientFactory.from_env() as client:                              # lê V3_TENANT, V3_SECRET, V3_ENVIRONMENT
+async with V3ClientFactory.create("acme", secret, V3Environment.SANDBOX) as client:
     ...
-
-async with V3ClientFactory.create("acme", "secret", V3Environment.SANDBOX) as client:
-    ...
 ```
 
-Use sempre `async with`: ele fecha a conexão no final. Timeout padrão: 30s (`timeout=`).
-
-## Enviar ordens
-
+### With Custom Timeout
 ```python
-from v3_sdk.api.orders import Reboot, RequestImage
-
-device = client.device("device-001")
-
-await device.orders.apply(Reboot())
-await device.orders.apply(Reboot(), RequestImage(cam="1", start="2026-01-15T12:00:00Z"))
-await device.orders.apply(Reboot(), correlation_id="pedido-42")
-await client.orders.create_for_fleet("fleet-001", Reboot())
+V3ClientFactory.create("acme", secret, V3Environment.SANDBOX, timeout=60)
 ```
 
-## Consultar uma ordem
+Always use `async with` so the connection is closed. Default timeout: 30 seconds.
 
-```python
-result = await device.orders.get("01J...")
-```
+## Working with Results
 
-## Tratar o resultado
-
+### Pattern Matching (Recommended)
 ```python
 match result:
-    case Success(response):
+    case Success(value):
         ...
-    case Failure(message):
+    case Failure(error):
         ...
     case ValidationErrors(errors):
         ...
 ```
 
-## Validar antes de enviar
-
+### Checking Success/Failure
 ```python
-result = RequestVideo.build(cam="2", start=..., end=...)
-# ValidationErrors(errors=("cam: Input should be '0' or '1'",))
+if isinstance(result, Success):
+    print(result.value.id)
 ```
 
-## Ordens disponíveis
+## Orders API
 
-| Classe | Tipo na API |
+### Create Order with Typed Command
+```python
+device = client.device("device-001")
+result = await device.orders.apply(RequestImage(cam="1", start="2026-01-15T12:00:00Z"))
+```
+
+### Multiple Orders and Correlation ID
+```python
+await device.orders.apply(Reboot(), DeviceState(), correlation_id="req-42")
+```
+
+### Fleet Orders
+```python
+await client.orders.create_for_fleet("fleet-001", Reboot())
+```
+
+### Get Order
+```python
+await device.orders.get("01J...")
+```
+
+### Available Typed Commands
+
+| Class | API type |
 |---|---|
 | `AddWifi`, `DeleteWifi` | `ADD_WIFI`, `DELETE_WIFI` |
 | `DeviceState`, `Reboot` | `DEVICE_STATE`, `REBOOT` |
@@ -65,4 +86,44 @@ result = RequestVideo.build(cam="2", start=..., end=...)
 | `ConfigAudio`, `ConfigAudioEvent` | `CONFIG_AUDIO`, `CONFIG_AUDIO_EVENT` |
 | `Config`, `Internal` | `CONFIG`, `INTERNAL` |
 
-Parâmetros e regras de cada ordem: [documentação de Ordens](https://developer.v3control.com).
+## Error Handling
+
+### Validation Errors
+```python
+result = RequestVideo.build(cam="2", start=..., end=...)
+# ValidationErrors(errors=("cam: Input should be '0' or '1'",))
+```
+
+### Network and API Errors
+Returned as `Failure`, never raised:
+
+| Situation | Message |
+|---|---|
+| Login rejected | `Authentication failed: HTTP 401` |
+| No connection during login | `Token refresh failed: ...` |
+| API error | `HTTP 400: <body>` |
+| Timeout | `Request failed: ...` |
+| Unexpected response | `Invalid response body` |
+
+## Configuration via Environment Variables
+
+```bash
+export V3_TENANT=acme
+export V3_SECRET=your_secret
+export V3_ENVIRONMENT=SANDBOX
+```
+
+```python
+async with V3ClientFactory.from_env() as client:
+    ...
+```
+
+Missing variables raise `ConfigurationError`.
+
+## Best Practices
+
+1. Reuse one client; the token is cached between calls.
+2. Use `SANDBOX` for testing; `V3_ENVIRONMENT` defaults to `PRODUCTION`.
+3. Use `correlation_id` to track orders across systems.
+4. An accepted order (`PENDING`) is not executed yet; check it with `orders.get`.
+5. Never commit secrets; keep them in `.env` (ignored by git).
