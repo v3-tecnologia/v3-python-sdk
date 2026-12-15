@@ -1,0 +1,9 @@
+{
+    "type": "CONFIG_AUDIO",
+    "parameters": [
+        {
+            "enabled": true,
+            "globalVolume": 75
+        }
+    ]
+}

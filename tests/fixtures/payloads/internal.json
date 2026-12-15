@@ -1,0 +1,11 @@
+{
+    "type": "INTERNAL",
+    "parameters": [
+        {
+            "type": "string",
+            "module": "stream",
+            "key": "camera",
+            "value": "driver"
+        }
+    ]
+}

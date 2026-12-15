@@ -1,0 +1,11 @@
+{
+    "type": "CONFIG",
+    "parameters": [
+        {
+            "type": "string",
+            "module": "stream",
+            "key": "camera",
+            "value": "driver"
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+    "type": "CONFIG_AUDIO_EVENT",
+    "parameters": [
+        {
+            "action": "update",
+            "eventName": "doorbell",
+            "eventEnabled": true,
+            "soundEnabled": true,
+            "voiceEnabled": false,
+            "packageName": "TELEMETRY",
+            "folderName": "default",
+            "volume": 70,
+            "isPriority": true,
+            "tenant": "acme",
+            "assetId": "asset-12345",
+            "assetType": "audio",
+            "checksum": "b1946ac92492d2347c6235b4d2611184"
+        }
+    ]
+}

@@ -1,0 +1,8 @@
+{
+    "type": "VISION_CONFIG",
+    "parameters": [
+        {
+            "active_face_detect": true
+        }
+    ]
+}

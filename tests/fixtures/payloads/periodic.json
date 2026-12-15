@@ -1,0 +1,10 @@
+{
+    "type": "PERIODIC",
+    "parameters": [
+        {
+            "on_message_period_seconds": 10,
+            "on_message_first_seconds": 10,
+            "off_message_periodic_seconds": 10
+        }
+    ]
+}

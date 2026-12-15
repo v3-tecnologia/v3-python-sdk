@@ -1,0 +1,11 @@
+{
+    "type": "DATAPLAN_CONFIG",
+    "parameters": [
+        {
+            "block_reason": "Blocked due to excessive data usage",
+            "cycle_day": 10,
+            "is_blocked": true,
+            "total_mb": 2048
+        }
+    ]
+}

@@ -1,0 +1,37 @@
+# Python bytecode / cache
+__pycache__/
+*.py[cod]
+
+# Ambiente virtual (uv)
+.venv/
+
+# Build / distribuição
+build/
+dist/
+*.egg-info/
+
+# Testes e cobertura
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Ferramentas de lint / tipagem
+.ruff_cache/
+.mypy_cache/
+
+# Variáveis de ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# OS
+.DS_Store

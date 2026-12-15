@@ -1,0 +1,9 @@
+{
+    "type": "ADD_WIFI",
+    "parameters": [
+        {
+            "ssid": "MyWiFiNetwork",
+            "password": "SecurePassword123"
+        }
+    ]
+}
