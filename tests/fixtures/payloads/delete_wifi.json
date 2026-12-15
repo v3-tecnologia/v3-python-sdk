@@ -1,8 +1,0 @@
-{
-    "type": "DELETE_WIFI",
-    "parameters": [
-        {
-            "ssid": "MyWiFiNetwork"
-        }
-    ]
-}

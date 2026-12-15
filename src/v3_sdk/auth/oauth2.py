@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import asyncio
-
 import httpx
 from pydantic import ValidationError
 
@@ -29,7 +27,6 @@ class OAuth2Authenticator:
         self._scope = scope
         self._http_client = http_client
         self._token: TokenResponse | None = None
-        self._lock = asyncio.Lock()
 
     @classmethod
     def from_config(
@@ -45,14 +42,10 @@ class OAuth2Authenticator:
     async def get_access_token(self) -> Result[str]:
         if self._token is not None and not self._token.is_expired():
             return Success(self._token.access_token)
-        async with self._lock:
-            if self._token is not None and not self._token.is_expired():
-                return Success(self._token.access_token)
-            return await self._fetch_token()
+        return await self._fetch_token()
 
     async def refresh_token(self) -> Result[str]:
-        async with self._lock:
-            return await self._fetch_token()
+        return await self._fetch_token()
 
     async def _fetch_token(self) -> Result[str]:
         try:
