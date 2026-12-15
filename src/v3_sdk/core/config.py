@@ -1,0 +1,64 @@
+from __future__ import annotations
+
+import os
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from enum import Enum
+
+from v3_sdk.core.exceptions import ConfigurationError
+
+ENV_TENANT = "V3_TENANT"
+ENV_SECRET = "V3_SECRET"
+ENV_ENVIRONMENT = "V3_ENVIRONMENT"
+
+
+class V3Environment(Enum):
+    PRODUCTION = ".v3control.com"
+    SANDBOX = ".v3sandbox.com"
+    DEVELOPMENT = "localhost:8080"
+
+    def build_base_url(self, tenant: str) -> str:
+        tenant = tenant.strip()
+        if not tenant:
+            raise ConfigurationError("tenant não pode ser vazio")
+        return f"https://{tenant}{self.value}"
+
+    @classmethod
+    def from_string(cls, name: str | None) -> V3Environment:
+        if not name:
+            return cls.PRODUCTION
+        try:
+            return cls[name.strip().upper()]
+        except KeyError:
+            return cls.PRODUCTION
+
+
+@dataclass(frozen=True)
+class V3Config:
+    tenant: str
+    secret: str = field(repr=False)
+    environment: V3Environment = V3Environment.PRODUCTION
+
+    @property
+    def base_url(self) -> str:
+        return self.environment.build_base_url(self.tenant)
+
+    @classmethod
+    def from_env(cls, env: Mapping[str, str] | None = None) -> V3Config:
+        source = os.environ if env is None else env
+        tenant = source.get(ENV_TENANT, "").strip()
+        secret = source.get(ENV_SECRET, "").strip()
+        missing = [
+            name
+            for name, value in ((ENV_TENANT, tenant), (ENV_SECRET, secret))
+            if not value
+        ]
+        if missing:
+            raise ConfigurationError(
+                f"variáveis de ambiente obrigatórias ausentes: {', '.join(missing)}"
+            )
+        return cls(
+            tenant=tenant,
+            secret=secret,
+            environment=V3Environment.from_string(source.get(ENV_ENVIRONMENT)),
+        )
