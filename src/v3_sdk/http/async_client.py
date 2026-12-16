@@ -48,8 +48,10 @@ class AsyncHttpClient:
             if not response.is_success:
                 return Failure(f"HTTP {response.status_code}: {response.text}")
             value = TypeAdapter(response_type).validate_json(response.content)
+        except httpx.TimeoutException as exc:
+            return Failure(f"Request timed out: {type(exc).__name__}")
         except httpx.HTTPError as exc:
-            return Failure(f"Request failed: {exc}")
+            return Failure(f"Request failed: {exc or type(exc).__name__}")
         except ValidationError:
             return Failure("Invalid response body")
 

@@ -56,9 +56,10 @@ async def test_full_flow() -> None:
     [
         (httpx.Response(401), ACCEPTED, "Authentication failed: HTTP 401"),
         (httpx.ConnectError("no route"), ACCEPTED, "Token refresh failed: no route"),
-        (TOKEN_OK, httpx.ReadTimeout("timed out"), "Request failed: timed out"),
+        (TOKEN_OK, httpx.ReadTimeout("timed out"), "Request timed out: ReadTimeout"),
+        (TOKEN_OK, httpx.ReadTimeout(""), "Request timed out: ReadTimeout"),
     ],
-    ids=["login-recusado", "sem-internet", "timeout"],
+    ids=["login-recusado", "sem-internet", "timeout", "timeout-sem-msg"],
 )
 async def test_full_flow_errors(
     token: Reply,
