@@ -88,9 +88,10 @@ class RequestVideo(OrderCommand):
 
     @model_validator(mode="after")
     def _check_range(self) -> Self:
-        if self.end <= self.start:
+        duration_seconds = self.end.timestamp() - self.start.timestamp()
+        if duration_seconds <= 0:
             raise ValueError("end must be after start")
-        if self.end - self.start > MAX_VIDEO_DURATION:
+        if duration_seconds > MAX_VIDEO_DURATION.total_seconds():
             raise ValueError("video duration cannot exceed 3 minutes")
         return self
 
