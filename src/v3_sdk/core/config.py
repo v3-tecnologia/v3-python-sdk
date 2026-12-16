@@ -31,8 +31,8 @@ class V3Environment(Enum):
             return cls.SANDBOX
         try:
             return cls[name.strip().upper()]
-        except KeyError:
-            return cls.PRODUCTION
+        except KeyError as exc:
+            raise ConfigurationError(f"unknown environment: {name!r}") from exc
 
 
 @dataclass(frozen=True)
