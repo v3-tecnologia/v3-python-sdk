@@ -55,11 +55,11 @@ class V3Config:
     def from_env(cls, env: Mapping[str, str] | None = None) -> V3Config:
         source = os.environ if env is None else env
         tenant = source.get(ENV_TENANT, "").strip()
-        secret = source.get(ENV_SECRET, "").strip()
+        secret = source.get(ENV_SECRET, "")
         missing = [
             name
             for name, value in ((ENV_TENANT, tenant), (ENV_SECRET, secret))
-            if not value
+            if not value.strip()
         ]
         if missing:
             raise ConfigurationError(
