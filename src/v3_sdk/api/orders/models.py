@@ -124,7 +124,7 @@ class DataplanConfig(OrderCommand):
             raise ValueError("total_mb and cycle_day must be provided together")
         if self.is_blocked and not self.block_reason:
             raise ValueError("block_reason is required when is_blocked is true")
-        if self.is_blocked is False and self.block_reason:
+        if self.is_blocked is False and self.block_reason is not None:
             raise ValueError("block_reason must be omitted when is_blocked is false")
         return self
 
