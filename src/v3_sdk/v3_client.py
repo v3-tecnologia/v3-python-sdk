@@ -75,7 +75,7 @@ class V3ClientFactory:
     def create(
         tenant: str,
         secret: str,
-        environment: V3Environment = V3Environment.PRODUCTION,
+        environment: V3Environment = V3Environment.SANDBOX,
         *,
         timeout: float = DEFAULT_TIMEOUT_SECONDS,
     ) -> V3Client:

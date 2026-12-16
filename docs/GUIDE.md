@@ -123,7 +123,7 @@ Missing variables raise `ConfigurationError`.
 ## Best Practices
 
 1. Reuse one client; the token is cached between calls.
-2. Use `SANDBOX` for testing; `V3_ENVIRONMENT` defaults to `PRODUCTION`.
+2. Use `SANDBOX` for testing; `V3_ENVIRONMENT` defaults to `SANDBOX`.
 3. Use `correlation_id` to track orders across systems.
 4. An accepted order (`PENDING`) is not executed yet; check it with `orders.get`.
 5. Never commit secrets; keep them in `.env` (ignored by git).

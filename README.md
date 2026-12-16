@@ -142,7 +142,7 @@ Scaffold, not implemented yet.
 |---|---|---|
 | `V3_TENANT` | yes | `acme` |
 | `V3_SECRET` | yes | |
-| `V3_ENVIRONMENT` | no (default `PRODUCTION`) | `SANDBOX` |
+| `V3_ENVIRONMENT` | no (default `SANDBOX`) | `SANDBOX` |
 
 | Environment | Base URL |
 |---|---|

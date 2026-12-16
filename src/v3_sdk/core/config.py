@@ -28,7 +28,7 @@ class V3Environment(Enum):
     @classmethod
     def from_string(cls, name: str | None) -> V3Environment:
         if not name:
-            return cls.PRODUCTION
+            return cls.SANDBOX
         try:
             return cls[name.strip().upper()]
         except KeyError:
@@ -39,7 +39,7 @@ class V3Environment(Enum):
 class V3Config:
     tenant: str
     secret: str = field(repr=False)
-    environment: V3Environment = V3Environment.PRODUCTION
+    environment: V3Environment = V3Environment.SANDBOX
 
     @property
     def base_url(self) -> str:
