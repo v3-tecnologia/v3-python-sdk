@@ -21,8 +21,14 @@ class V3Environment(Enum):
         if self is V3Environment.DEVELOPMENT:
             return f"http://{self.value}"
         tenant = tenant.strip()
-        if not tenant:
-            raise ConfigurationError("tenant must not be empty")
+        if (
+            not tenant
+            or len(tenant) > 63
+            or tenant.startswith("-")
+            or tenant.endswith("-")
+            or not all(c.isascii() and (c.isalnum() or c == "-") for c in tenant)
+        ):
+            raise ConfigurationError("tenant must be a valid DNS label")
         return f"https://{tenant}{self.value}"
 
     @classmethod
