@@ -33,7 +33,7 @@ class OAuth2Authenticator:
         cls, config: V3Config, http_client: httpx.AsyncClient
     ) -> OAuth2Authenticator:
         return cls(
-            client_id=config.tenant,
+            client_id=config.tenant.strip(),
             client_secret=config.secret,
             token_url=config.base_url + TOKEN_PATH,
             http_client=http_client,
