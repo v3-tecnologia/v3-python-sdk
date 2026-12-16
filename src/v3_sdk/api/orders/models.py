@@ -185,6 +185,9 @@ class AcceptedOrder(BaseModel):
     correlation_id: str = ""
     links: list[Link] = Field(default_factory=list)
 
+    def link(self, rel: str) -> str | None:
+        return next((item.href for item in self.links if item.rel == rel), None)
+
 
 class OrdersResponse(BaseModel):
     orders: list[AcceptedOrder]
@@ -196,6 +199,13 @@ class OrdersResponse(BaseModel):
     @property
     def status(self) -> str | None:
         return self.orders[0].status if self.orders else None
+
+    @property
+    def links(self) -> list[Link]:
+        return self.orders[0].links if self.orders else []
+
+    def link(self, rel: str) -> str | None:
+        return self.orders[0].link(rel) if self.orders else None
 
 
 class Order(BaseModel):

@@ -44,6 +44,7 @@ async def main() -> None:
     match result:
         case Success(value):
             print(f"Created: {value.id}")
+            print(f"Status link: {value.link('self')}")
         case Failure(error):
             print(f"Error: {error}")
         case ValidationErrors(errors):
