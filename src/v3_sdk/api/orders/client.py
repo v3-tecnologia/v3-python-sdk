@@ -20,6 +20,8 @@ class OrdersApi:
     ) -> Result[OrdersResponse]:
         if not device_id.strip():
             return ValidationErrors(("device_id is required",))
+        if device_id in {".", ".."}:
+            return ValidationErrors(("device_id must not be a dot segment",))
         path = f"/v1/devices/{quote(device_id, safe='')}/orders"
         return await self._send(path, commands, correlation_id)
 
@@ -31,12 +33,16 @@ class OrdersApi:
     ) -> Result[OrdersResponse]:
         if not fleet_id.strip():
             return ValidationErrors(("fleet_id is required",))
+        if fleet_id in {".", ".."}:
+            return ValidationErrors(("fleet_id must not be a dot segment",))
         path = f"/v1/fleets/{quote(fleet_id, safe='')}/orders"
         return await self._send(path, commands, correlation_id)
 
     async def get(self, device_id: str, order_id: str) -> Result[Order]:
         if not device_id.strip() or not order_id.strip():
             return ValidationErrors(("device_id and order_id are required",))
+        if device_id in {".", ".."} or order_id in {".", ".."}:
+            return ValidationErrors(("device_id and order_id must not be dot segments",))
         path = (
             f"/v1/devices/{quote(device_id, safe='')}/orders/{quote(order_id, safe='')}"
         )
