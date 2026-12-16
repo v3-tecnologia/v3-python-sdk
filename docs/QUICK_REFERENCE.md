@@ -9,7 +9,7 @@ from v3_sdk import V3ClientFactory, V3Environment
 async with V3ClientFactory.create(
     tenant="acme",
     secret=secret,
-    environment=V3Environment.SANDBOX,  # or PRODUCTION, DEVELOPMENT
+    environment=V3Environment.SANDBOX,  # or PRODUCTION
 ) as client:
     ...
 ```

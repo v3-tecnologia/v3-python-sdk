@@ -1,6 +1,6 @@
 # V3 Python SDK
 
-An async, modular Python SDK for the V3 API. Python port of the [V3 Java SDK](https://github.com/v3-tecnologia/v3-java-sdk).
+An async, modular Python SDK for the V3 API.
 
 ## Features
 
@@ -10,7 +10,7 @@ An async, modular Python SDK for the V3 API. Python port of the [V3 Java SDK](ht
 - **Modular Design**: separate packages for core, auth, HTTP, and APIs
 - **Minimal Dependencies**: `httpx`, `pydantic`, `typing-extensions`
 - **Python 3.10+**
-- **Tenant-Aware**: builds URLs from the environment (PRODUCTION, SANDBOX, DEVELOPMENT) and tenant
+- **Tenant-Aware**: builds URLs from the environment (PRODUCTION, SANDBOX) and tenant
 
 ## Quick Start
 
@@ -68,7 +68,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 ## Documentation
 
 ### Quick References
-- [QUICK_REFERENCE.md](QUICK_REFERENCE.md): common snippets
+- [QUICK_REFERENCE.md](docs/QUICK_REFERENCE.md): common snippets
 
 ### Getting Started
 - [docs/GUIDE.md](docs/GUIDE.md): usage guide

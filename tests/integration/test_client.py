@@ -59,7 +59,7 @@ async def test_full_flow() -> None:
         (TOKEN_OK, httpx.ReadTimeout("timed out"), "Request timed out: ReadTimeout"),
         (TOKEN_OK, httpx.ReadTimeout(""), "Request timed out: ReadTimeout"),
     ],
-    ids=["login-recusado", "sem-internet", "timeout", "timeout-sem-msg"],
+    ids=["login-rejected", "no-internet", "timeout", "timeout-no-msg"],
 )
 async def test_full_flow_errors(
     token: Reply,
