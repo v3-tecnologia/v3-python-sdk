@@ -45,7 +45,7 @@ assert result == Failure("Authentication failed: HTTP 401")
 
 ## Continuous Integration
 
-`.github/workflows/ci.yml` runs lint, format check, mypy, and tests on Python 3.10, 3.11, and 3.12.
+`.github/workflows/ci.yml` runs lint, format check, mypy, and tests on Python 3.10 (the minimum supported version).
 
 ## Test Coverage Goals
 

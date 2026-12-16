@@ -90,7 +90,7 @@ See [docs/ADDING_COMMANDS.md](docs/ADDING_COMMANDS.md).
 
 ## Continuous Integration
 
-`.github/workflows/ci.yml` runs lint, format check, mypy, and tests on Python 3.10, 3.11, and 3.12.
+`.github/workflows/ci.yml` runs lint, format check, mypy, and tests on Python 3.10 (the minimum supported version).
 
 Run the same checks locally before opening a PR:
 
