@@ -42,7 +42,9 @@ class OrdersApi:
         if not device_id.strip() or not order_id.strip():
             return ValidationErrors(("device_id and order_id are required",))
         if device_id in {".", ".."} or order_id in {".", ".."}:
-            return ValidationErrors(("device_id and order_id must not be dot segments",))
+            return ValidationErrors(
+                ("device_id and order_id must not be dot segments",)
+            )
         path = (
             f"/v1/devices/{quote(device_id, safe='')}/orders/{quote(order_id, safe='')}"
         )
