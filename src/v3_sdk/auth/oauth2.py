@@ -26,7 +26,7 @@ class OAuth2Authenticator:
         self._token_url = token_url
         self._http_client = http_client
         self._token: TokenResponse | None = None
-        self._refresh_lock = asyncio.Lock()
+        self._refresh: asyncio.Task[Result[str]] | None = None
 
     @classmethod
     def from_config(
@@ -42,10 +42,13 @@ class OAuth2Authenticator:
     async def get_access_token(self) -> Result[str]:
         if self._token is not None and not self._token.is_expired():
             return Success(self._token.access_token)
-        async with self._refresh_lock:
-            if self._token is not None and not self._token.is_expired():
-                return Success(self._token.access_token)
-            return await self._fetch_token()
+        if self._refresh is None:
+            self._refresh = asyncio.create_task(self._fetch_token())
+            self._refresh.add_done_callback(self._clear_refresh)
+        return await asyncio.shield(self._refresh)
+
+    def _clear_refresh(self, _: asyncio.Task[Result[str]]) -> None:
+        self._refresh = None
 
     def invalidate_token(self, token: str) -> None:
         if self._token is not None and self._token.access_token == token:
