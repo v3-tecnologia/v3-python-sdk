@@ -47,6 +47,10 @@ class OAuth2Authenticator:
                 return Success(self._token.access_token)
             return await self._fetch_token()
 
+    def invalidate_token(self, token: str) -> None:
+        if self._token is not None and self._token.access_token == token:
+            self._token = None
+
     async def _fetch_token(self) -> Result[str]:
         try:
             response = await self._post_form()

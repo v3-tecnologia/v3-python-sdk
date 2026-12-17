@@ -46,6 +46,8 @@ class AsyncHttpClient:
                 json=_to_json(body),
             )
             if not response.is_success:
+                if response.status_code == 401:
+                    self._token_provider.invalidate_token(token_result.value)
                 return Failure(f"HTTP {response.status_code}: {response.text}")
             value = TypeAdapter(response_type).validate_json(response.content)
         except httpx.TimeoutException as exc:
