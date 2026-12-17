@@ -32,11 +32,3 @@ Result = Success[T] | Failure | ValidationErrors
 | `ValidationErrors(errors)` | invalid input; nothing is sent |
 
 Creating a command directly with invalid data raises a `pydantic.ValidationError`. Use `.build(...)` to get `ValidationErrors` instead.
-
-## Differences from the Java SDK
-
-- Commands validate the API rules (video ≤ 3 minutes, `cam` `"0"`/`"1"`, volume 0–100, ...).
-- Fleet orders (`create_for_fleet`).
-- IDs are URL-encoded.
-- `CONFIG` and `INTERNAL` do not duplicate the `type` field.
-- `DEVELOPMENT` resolves to `http://localhost:8080` (Java builds `{tenant}localhost:8080`).

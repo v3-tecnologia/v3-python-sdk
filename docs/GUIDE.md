@@ -4,7 +4,6 @@
 
 - [Installation](#installation)
 - [Creating Clients](#creating-clients)
-- [Working with Results](#working-with-results)
 - [Orders API](#orders-api)
 - [Error Handling](#error-handling)
 - [Configuration via Environment Variables](#configuration-via-environment-variables)
@@ -30,25 +29,6 @@ V3ClientFactory.create("acme", secret, V3Environment.SANDBOX, timeout=60)
 ```
 
 Always use `async with` so the connection is closed. Default timeout: 30 seconds.
-
-## Working with Results
-
-### Pattern Matching (Recommended)
-```python
-match result:
-    case Success(value):
-        ...
-    case Failure(error):
-        ...
-    case ValidationErrors(errors):
-        ...
-```
-
-### Checking Success/Failure
-```python
-if isinstance(result, Success):
-    print(result.value.id)
-```
 
 ## Orders API
 
