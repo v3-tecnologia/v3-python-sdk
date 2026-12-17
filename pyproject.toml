@@ -13,7 +13,6 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "black>=26.10.1",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
@@ -32,9 +31,6 @@ packages = ["src/v3_sdk"]
 testpaths = ["tests"]
 asyncio_mode = "auto"
 addopts = "-ra --strict-markers"
-markers = [
-    "integration: testes que chamam a API real (precisam de V3_TENANT/V3_SECRET)",
-]
 
 [tool.coverage.run]
 source = ["v3_sdk"]
@@ -53,10 +49,8 @@ src = ["src", "tests"]
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "ASYNC"]
 
-[tool.black]
-target-version = ["py310"]
-
 [tool.mypy]
 python_version = "3.10"
 strict = true
 mypy_path = "src"
+plugins = ["pydantic.mypy"]

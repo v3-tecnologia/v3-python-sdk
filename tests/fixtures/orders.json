@@ -1,0 +1,54 @@
+{
+  "AddWifi": {
+    "input": {"ssid": "MyWiFiNetwork", "password": "SecurePassword123"},
+    "expected": {"type": "ADD_WIFI", "parameters": [{"ssid": "MyWiFiNetwork", "password": "SecurePassword123"}]}
+  },
+  "DeleteWifi": {
+    "input": {"ssid": "MyWiFiNetwork"},
+    "expected": {"type": "DELETE_WIFI", "parameters": [{"ssid": "MyWiFiNetwork"}]}
+  },
+  "DeviceState": {
+    "input": {},
+    "expected": {"type": "DEVICE_STATE"}
+  },
+  "Reboot": {
+    "input": {},
+    "expected": {"type": "REBOOT"}
+  },
+  "RequestImage": {
+    "input": {"cam": "0", "start": "2026-01-15T12:00:00Z"},
+    "expected": {"type": "REQUEST_IMAGE", "parameters": [{"cam": "0", "start": "2026-01-15T12:00:00Z"}]}
+  },
+  "RequestVideo": {
+    "input": {"cam": "0", "start": "2026-01-15T12:00:00Z", "end": "2026-01-15T12:01:00Z"},
+    "expected": {"type": "REQUEST_VIDEO", "parameters": [{"cam": "0", "start": "2026-01-15T12:00:00Z", "end": "2026-01-15T12:01:00Z"}]}
+  },
+  "VisionConfig": {
+    "input": {"active_face_detect": true},
+    "expected": {"type": "VISION_CONFIG", "parameters": [{"active_face_detect": true}]}
+  },
+  "Periodic": {
+    "input": {"on_message_period_seconds": 180, "on_message_first_seconds": 180, "off_message_periodic_seconds": 3600},
+    "expected": {"type": "PERIODIC", "parameters": [{"on_message_period_seconds": 180, "on_message_first_seconds": 180, "off_message_periodic_seconds": 3600}]}
+  },
+  "DataplanConfig": {
+    "input": {"total_mb": 2048, "cycle_day": 10, "is_blocked": true, "block_reason": "Excessive usage"},
+    "expected": {"type": "DATAPLAN_CONFIG", "parameters": [{"total_mb": 2048, "cycle_day": 10, "is_blocked": true, "block_reason": "Excessive usage"}]}
+  },
+  "ConfigAudio": {
+    "input": {"enabled": true, "global_volume": 75},
+    "expected": {"type": "CONFIG_AUDIO", "parameters": [{"enabled": true, "globalVolume": 75}]}
+  },
+  "ConfigAudioEvent": {
+    "input": {"action": "config", "event_name": "CAMERA_OBSTRUCTED_EVENT", "sound_enabled": true, "volume": 50},
+    "expected": {"type": "CONFIG_AUDIO_EVENT", "parameters": [{"action": "config", "eventName": "CAMERA_OBSTRUCTED_EVENT", "soundEnabled": true, "volume": 50}]}
+  },
+  "Config": {
+    "input": {"type": "string", "module": "stream", "key": "camera", "value": "driver"},
+    "expected": {"type": "CONFIG", "parameters": [{"type": "string", "module": "stream", "key": "camera", "value": "driver"}]}
+  },
+  "Internal": {
+    "input": {"type": "string", "module": "stream", "key": "camera", "value": "driver"},
+    "expected": {"type": "INTERNAL", "parameters": [{"type": "string", "module": "stream", "key": "camera", "value": "driver"}]}
+  }
+}
